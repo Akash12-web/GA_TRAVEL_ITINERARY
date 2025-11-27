@@ -777,6 +777,6 @@ def api_run():
 # Run app
 # -------------------------
 if __name__ == "__main__":
-    print("Starting GA Itinerary Flask single-file app.")
-    print("Tip: place your Unified.json at the path in DEFAULT_JSON_PATH or pass a json_path to the form/API.")
-    app.run(debug=True)
+    import os
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
